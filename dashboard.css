@@ -1,0 +1,315 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  line-height: 1.5;
+  padding-bottom: 70px; /* for bottom nav */
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #1e293b;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.profile-icon, .settings-icon {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Search */
+.search-container {
+  padding: 14px 18px 8px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+/* Categories */
+.categories {
+  display: flex;
+  gap: 10px;
+  padding: 0 18px 14px;
+  overflow-x: auto;
+}
+
+.categories button {
+  background: #334155;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.3s;
+}
+
+.categories button.active {
+  background: #3b82f6;
+}
+
+/* Section Titles */
+section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Announcements */
+.announcements {
+  margin: 16px 18px;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.announcements img {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+}
+
+.announcements h2 {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  margin: 18px;
+}
+
+.quick-actions button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.quick-actions .primary {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.quick-actions .secondary {
+  background: #334155;
+  color: #fff;
+}
+
+.quick-actions button:hover {
+  transform: scale(1.03);
+}
+
+/* Live Status */
+.live-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 18px 20px;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1e293b;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.status-card span {
+  font-size: 20px;
+}
+
+.status-card p {
+  font-size: 14px;
+}
+
+/* Nearby Issues */
+.nearby {
+  margin: 0 18px 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.section-header a {
+  font-size: 13px;
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.nearby img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Community Engagement */
+.community {
+  margin: 0 18px 20px;
+}
+
+.cards {
+  display: flex;
+  gap: 14px;
+
+}
+
+.card {
+  min-width: 120px;
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.card img {
+  width: 250px;
+  display: block;
+}
+
+.card p {
+  padding: 10px;
+  font-size: 13px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Gamification */
+.gamification {
+  margin: 0 18px 20px;
+}
+
+.gamification .status-card {
+  margin-top: 10px;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  background: #1e293b;
+  border-top: 1px solid #334155;
+}
+
+.bottom-nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottom-nav a.active {
+  color: #3b82f6;
+}
+/* Primary Button */
+.primary {
+  background-color: #3b82f6; /* Blue background */
+  color: #fff;               /* White text */
+  padding: 14px 16px;        /* Spacing */
+  border: none;              /* No border */
+  border-radius: 10px;       /* Rounded corners */
+  font-size: 15px;           /* Font size */
+  font-weight: 500;          /* Slightly bold */
+  cursor: pointer;           /* Pointer on hover */
+  text-align: center;        /* Center text */
+  transition: transform 0.2s, background 0.3s; /* Smooth hover effects */
+}
+
+.primary:hover {
+  transform: scale(1.03);    /* Slight zoom effect */
+  background-color: #2563eb; /* Slightly darker blue on hover */
+}
+
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  margin: 18px;
+  flex-wrap: wrap; /* allows responsiveness on smaller screens */
+}
+
+.quick-actions a {
+  flex: 1;                 /* all buttons take equal width */
+  text-align: center;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.quick-actions .primary {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.quick-actions .primary:hover {
+  background-color: #2563eb;
+  transform: scale(1.03);
+}
+
+.quick-actions .secondary {
+  background-color: #334155;
+  color: #fff;
+}
+
+.quick-actions .secondary:hover {
+  background-color: #1e293b;
+  transform: scale(1.03);
+}
+
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  body {
+    max-width: 600px;
+    margin: auto;
+  }
+}

@@ -1,0 +1,143 @@
+/* General Styling */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f6f9;
+}
+
+h2, h3 {
+  text-align: center;
+}
+
+/* Form Containers */
+.form-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.form-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container input {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.form-container button {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background: #0056b3;
+}
+
+/* Dashboard */
+.dashboard-header {
+  background: #007bff;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-icons span {
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.dashboard {
+  padding: 20px;
+}
+
+.quick-access button {
+  margin: 5px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #28a745;
+  color: white;
+  cursor: pointer;
+}
+
+.quick-access button:hover {
+  background: #218838;
+}
+
+.map-box {
+  background: #ddd;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.categories button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #6c757d;
+  color: white;
+  cursor: pointer;
+}
+
+.categories button:hover {
+  background: #5a6268;
+}
+
+.announcement {
+  margin-top: 15px;
+  padding: 10px;
+  background: #ffc107;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 10px;
+  }
+  .quick-access button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+/* Alert Box Styling */
+#alertBox {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 6px;
+  display: none;
+  text-align: center;
+  font-weight: bold;
+}
+
+#alertBox.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+#alertBox.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+

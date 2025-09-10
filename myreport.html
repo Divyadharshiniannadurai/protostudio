@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Reports</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  .reports-container { padding: 18px; max-width: 800px; margin: auto; }
+  .reports-container h2 { font-size: 22px; font-weight: 600; margin-bottom: 20px; text-align: center; }
+  
+  .report-card {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s;
+  }
+  .report-card:hover { transform: translateY(-3px); }
+
+  .report-header { display: flex; justify-content: space-between; align-items: center; }
+  .report-type { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .pending { background: #f59e0b; } /* Orange */
+  .inprogress { background: #3b82f6; } /* Blue */
+  .resolved { background: #10b981; } /* Green */
+
+  .report-description { font-size: 14px; line-height: 1.4; }
+  .report-date { font-size: 12px; color: #94a3b8; }
+  .report-location { font-size: 13px; color: #cbd5e1; }
+
+  .report-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .report-photos img { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; border: 2px solid #3b82f6; }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="profile-icon">👤</div>
+  <h1 class="app-title">My Reports</h1>
+  <div class="settings-icon">⚙️</div>
+</header>
+
+<div class="reports-container">
+  <h2>My Submitted Reports</h2>
+
+  <!-- Example Report Card -->
+  <div class="report-card">
+    <div class="report-header">
+      <div class="report-type">🛣 Roads</div>
+      <div class="status-badge pending">Pending</div>
+    </div>
+    <div class="report-description">Pothole on Main Street near bus stop, dangerous for vehicles.</div>
+    <div class="report-date">Submitted: 10 Sep 2025</div>
+    <div class="report-location">Location: 12.9721, 77.5936</div>
+    <div class="report-photos">
+      <img src="https://via.placeholder.com/150" alt="Issue Photo">
+      <img src="https://via.placeholder.com/150" alt="Issue Photo">
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-header">
+      <div class="report-type">💡 Utilities</div>
+      <div class="status-badge inprogress">In Progress</div>
+    </div>
+    <div class="report-description">Streetlight not working in front of City Library.</div>
+    <div class="report-date">Submitted: 08 Sep 2025</div>
+    <div class="report-location">Location: 12.9750, 77.5990</div>
+    <div class="report-photos">
+      <img src="https://via.placeholder.com/150" alt="Issue Photo">
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-header">
+      <div class="report-type">🌳 Parks</div>
+      <div class="status-badge resolved">Resolved</div>
+    </div>
+    <div class="report-description">Broken swing in Riverside Park, repaired by city team.</div>
+    <div class="report-date">Submitted: 05 Sep 2025</div>
+    <div class="report-location">Location: 12.9718, 77.5945</div>
+    <div class="report-photos">
+      <img src="https://via.placeholder.com/150" alt="Issue Photo">
+    </div>
+  </div>
+
+  <!-- More report cards can be dynamically generated here -->
+</div>
+
+</body>
+<script>
+    const reportForm = document.getElementById('reportForm');
+const photoPreview = document.getElementById('photoPreview');
+
+reportForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  // Gather form data
+  const newReport = {
+    title: document.getElementById('issueType').value,
+    description: document.getElementById('description').value,
+    location: document.getElementById('location').value,
+    photos: [], // You can add image URLs later
+    status: 'pending',
+    date: new Date().toISOString().split('T')[0]
+  };
+
+  // Store in localStorage
+  let reports = JSON.parse(localStorage.getItem('myReports')) || [];
+  reports.push(newReport);
+  localStorage.setItem('myReports', JSON.stringify(reports));
+
+  alert('Report submitted successfully!');
+
+  // Reset form
+  reportForm.reset();
+  photoPreview.innerHTML = '';
+
+  // Redirect to dashboard
+  window.location.href = 'dashboard.html';
+});
+const reportCards = document.getElementById('reportCards');
+
+// Get reports from localStorage
+const myReports = JSON.parse(localStorage.getItem('myReports')) || [];
+
+myReports.forEach(report => {
+  const card = document.createElement('div');
+  card.classList.add('report-card');
+  card.innerHTML = `
+    <h4>${report.title}</h4>
+    <p>${report.description}</p>
+    <p>${report.date}</p>
+    <span class="status ${report.status.replace(' ', '-')}">${report.status}</span>
+  `;
+  reportCards.appendChild(card);
+});
+
+</script>
+</html>

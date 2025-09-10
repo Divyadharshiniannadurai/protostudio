@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityConnect Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" 
+        async defer></script>
+
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="profile-icon">👤</div>
+    <h1 class="app-title">CityConnect</h1>
+    <div class="settings-icon">⚙️</div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-container">
+    <input type="text" placeholder="Search for issues..." />
+  </div>
+  <div class="categories">
+    <button class="active">All</button>
+    <button>Roads</button>
+    <button>Parks</button>
+    <button>Utilities</button>
+    <button>Safety</button>
+  </div>
+
+  <!-- Announcements -->
+  <section class="announcements">
+    <h1>City Announcements</h1>
+  </section>
+
+  <section class="quick-actions">
+    <a href="report.html" class="primary">Report an Issue</a>
+    <a href="myreports.html" class="secondary">My Reports</a>
+    <a href="anonymous.html" class="secondary">Anonymous Reporting</a>
+</section>
+
+  </section>
+
+  <!-- Live Status -->
+  <section class="live-status">
+    <div class="status-card">
+      <span>📂</span>
+      <p><strong>Active Reports</strong><br>3 active reports</p>
+    </div>
+    <div class="status-card">
+      <span>🔔</span>
+      <p><strong>Recent Updates</strong><br>2 new updates</p>
+    </div>
+  </section>
+
+  <!-- Nearby Issues -->
+  <section class="nearby">
+    <div class="section-header">
+      <h3>Nearby Issues</h3>
+      <a href="#">Expand Map</a>
+    </div>
+    
+    <img src="map.jpg" alt="map">
+
+  </section>
+
+  <!-- Community Engagement -->
+  <section class="community">
+    <h3>Community Engagement</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="pothole.JPG" alt="Issue">
+        <p><strong>Pothole on Main St</strong><br>12 upvotes</p>
+      </div>
+      <div class="card">
+        <img src="streetlight.jpeg" alt="Issue">
+        <p><strong>Streetlight Outage</strong><br>8 upvotes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gamification -->
+  <section class="gamification">
+    <h3>Gamification</h3>
+    <div class="status-card">
+      <span>⭐</span>
+      <p><strong>Your Points</strong><br>150 points</p>
+    </div>
+    <div class="status-card">
+      <span>🏆</span>
+      <p><strong>Leaderboard</strong><br>Top 10</p>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#" class="active">🏠 Dashboard</a>
+    <a href="#">🗺️ Map</a>
+    <a href="#">🔔 Notifications</a>
+    <a href="#">👤 Profile</a>
+  </nav>
+
+  <script src="dashboard.js"></script>
+
+</body>
+</html>
